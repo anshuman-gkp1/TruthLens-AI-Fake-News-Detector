@@ -11,6 +11,19 @@
 
 ---
 
+## ✨ Features
+
+- **Multi-Layered Detection:** Combines a fast TF-IDF baseline with a powerful fine-tuned BERT model for nuanced and accurate predictions.
+- **Real-Time Fact-Checking:** Extracts key claims from text and verifies them against Google's Fact Check Tools API and Wikipedia for real-world validation.
+- **Source Credibility Analysis:** Assesses the reputation of news sources based on a curated database, adding a crucial layer of context.
+- **Explainable AI (XAI):** Integrates SHAP and LIME to provide word-level explanations, making the model's decisions transparent and trustworthy.
+- **Ensemble Predictions:** Intelligently weighs evidence from the ML model, fact-checker, and source credibility score to deliver a robust final verdict.
+- **Modern, Responsive UI:** A sleek React and Vite frontend provides a seamless user experience for text, headline, and URL-based analysis.
+- **Production-Ready API:** A high-performance backend powered by FastAPI, ready for scalable deployment.
+- **Containerized Deployment:** Fully containerized with Docker Compose and NGINX for easy, reproducible setup across any environment.
+
+---
+
 ## 🏗️ System Architecture
 
 ```
@@ -38,7 +51,30 @@ Input (Text / URL / Headline)
 
 ---
 
-## 🧬 Technology Stack
+## � How It Works
+
+The TruthLens platform uses a sophisticated multi-stage pipeline to analyze content and deliver a comprehensive verdict.
+
+1.  **Input Analysis:** The system accepts input as a news article body, a headline, or a URL. If a URL is provided, the content is automatically scraped.
+
+2.  **Parallel Processing:** The input text is processed by four independent modules simultaneously:
+    *   **Baseline Model (TF-IDF + Logistic Regression):** A lightweight model provides a fast initial assessment.
+    *   **Deep Learning Model (Fine-tuned BERT):** A powerful, pre-trained transformer model performs deep semantic analysis to capture context, nuance, and subtle indicators of misinformation.
+    *   **Fact-Checking Engine:**
+        *   **Claim Extraction:** Key claims and named entities (people, organizations, locations) are extracted from the text using spaCy (NER).
+        *   **Evidence Retrieval:** The engine queries the Google Fact Check Tools API and the Wikipedia API to find professional fact-checks and relevant encyclopedic articles.
+        *   **Evidence Matching:** Claims are compared against retrieved evidence using TF-IDF cosine similarity and Sentence-BERT to determine if they are supported, refuted, or if there is no consensus.
+    *   **Source Credibility Scorer:** The domain of the news source (if available) is checked against a curated database of source reputations to assign a credibility score.
+
+3.  **Ensemble & Final Prediction:** The outputs from the four modules are fed into a weighted ensemble model:
+    *   `final_score = (0.50 * bert_score) + (0.30 * fact_check_score) + (0.20 * source_score)`
+    *   This score is used to generate the final prediction, which includes a clear verdict (`Real` or `Fake`), a confidence score, and a detailed explanation of the reasoning.
+
+4.  **Explainability (XAI):** To ensure transparency, SHAP (SHapley Additive exPlanations) and LIME (Local Interpretable Model-agnostic Explanations) are used to highlight the specific words and phrases that most influenced the model's decision. This is presented to the user in the final output.
+
+---
+
+## �🧬 Technology Stack
 
 | Layer | Technology | Purpose |
 |---|---|---|
@@ -76,25 +112,116 @@ fake-news-detector/
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Getting Started
 
-### Development (No Docker)
+Follow these instructions to set up and run the project on your local machine.
 
-```powershell
-# Install ML dependencies
+### Prerequisites
+
+- Python 3.10+
+- Node.js 18+ and npm
+- Docker and Docker Compose
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/your-username/TruthLens-AI-Fake-News-Detector.git
+cd TruthLens-AI-Fake-News-Detector
+```
+
+### 2. Installation & Setup
+
+#### Option A: Docker (Recommended)
+
+This is the easiest way to get the full stack running.
+
+```bash
+# Build and start all services (backend, frontend, database)
+docker-compose up --build
+
+# The app will be available at http://localhost:3000
+```
+
+#### Option B: Local Development (Without Docker)
+
+**Backend Setup:**
+
+```bash
+# Create and activate a virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install Python dependencies
 pip install -r requirements.txt
+
+# Download NLP model for spaCy
 python -m spacy download en_core_web_sm
 
-# Train models
-python ml/baseline/train.py
-python ml/deep_learning/train.py   # Use Colab for GPU
+# Set up the database (requires PostgreSQL to be installed and running)
+# (Update database/init.sql and backend/app/core/config.py with your credentials)
 
-# Start backend
+# Run database migrations (if applicable)
+# alembic upgrade head
+
+# Start the FastAPI backend server
 uvicorn backend.main:app --reload --port 8000
+```
 
-# Start frontend (new terminal)
-cd frontend && npm install && npm run dev
-# Open http://localhost:3000
+**Frontend Setup:**
+
+```bash
+# Navigate to the frontend directory
+cd frontend
+
+# Install Node.js dependencies
+npm install
+
+# Start the React development server
+npm run dev
+
+# The frontend will be available at http://localhost:3000
+```
+
+---
+
+## 🧪 Running Models & Training
+
+The project includes scripts to preprocess data and train the machine learning models.
+
+### 1. Data Preprocessing
+
+The dataset used is a combination of several well-known sources, merged into `data/processed/merged_dataset.csv`. To regenerate it, run:
+
+```bash
+python data/preprocess.py
+```
+
+### 2. Train the Models
+
+- **Baseline Model (TF-IDF + Logistic Regression):**
+
+  ```bash
+  python ml/baseline/train.py
+  ```
+
+- **Deep Learning Model (BERT):**
+  *Note: Training BERT requires a GPU and can be time-consuming. It is recommended to use a service like Google Colab.*
+
+  ```bash
+  # This script is configured for local training but will be slow without a GPU
+  python ml/deep_learning/train.py
+  ```
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a pull request or open an issue to discuss potential changes or additions.
+
+## 📄 License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 ```
 
 ### Docker (Full Stack)
