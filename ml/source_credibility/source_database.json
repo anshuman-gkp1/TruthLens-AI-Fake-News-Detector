@@ -1,0 +1,72 @@
+{
+  "_comment": "Source credibility database. Score: 0.0 = not credible, 1.0 = fully credible.",
+  "_categories": {
+    "tier_1": "Major international news agencies (0.90-1.00)",
+    "tier_2": "Established national newspapers and broadcasters (0.75-0.89)",
+    "tier_3": "Regional / specialized legitimate outlets (0.60-0.74)",
+    "tier_4": "Tabloids / partisan but registered outlets (0.35-0.59)",
+    "tier_5": "Known misinformation / satire / conspiracy (0.00-0.34)"
+  },
+  "sources": {
+    "reuters.com":          { "score": 0.98, "tier": 1, "label": "Reuters — International News Agency" },
+    "apnews.com":           { "score": 0.97, "tier": 1, "label": "Associated Press" },
+    "bbc.com":              { "score": 0.95, "tier": 1, "label": "BBC News" },
+    "bbc.co.uk":            { "score": 0.95, "tier": 1, "label": "BBC News (UK)" },
+    "who.int":              { "score": 0.98, "tier": 1, "label": "World Health Organization" },
+    "cdc.gov":              { "score": 0.98, "tier": 1, "label": "Centers for Disease Control" },
+    "nih.gov":              { "score": 0.97, "tier": 1, "label": "National Institutes of Health" },
+    "nasa.gov":             { "score": 0.98, "tier": 1, "label": "NASA" },
+    "nature.com":           { "score": 0.97, "tier": 1, "label": "Nature — Scientific Journal" },
+    "science.org":          { "score": 0.97, "tier": 1, "label": "Science Magazine" },
+    "npr.org":              { "score": 0.93, "tier": 1, "label": "NPR" },
+    "pbs.org":              { "score": 0.93, "tier": 1, "label": "PBS" },
+
+    "nytimes.com":          { "score": 0.90, "tier": 2, "label": "The New York Times" },
+    "washingtonpost.com":   { "score": 0.88, "tier": 2, "label": "The Washington Post" },
+    "theguardian.com":      { "score": 0.88, "tier": 2, "label": "The Guardian" },
+    "wsj.com":              { "score": 0.87, "tier": 2, "label": "Wall Street Journal" },
+    "economist.com":        { "score": 0.90, "tier": 2, "label": "The Economist" },
+    "ft.com":               { "score": 0.88, "tier": 2, "label": "Financial Times" },
+    "cnn.com":              { "score": 0.78, "tier": 2, "label": "CNN" },
+    "nbcnews.com":          { "score": 0.80, "tier": 2, "label": "NBC News" },
+    "cbsnews.com":          { "score": 0.80, "tier": 2, "label": "CBS News" },
+    "abcnews.go.com":       { "score": 0.80, "tier": 2, "label": "ABC News" },
+    "foxnews.com":          { "score": 0.65, "tier": 3, "label": "Fox News — Right-leaning" },
+    "msnbc.com":            { "score": 0.70, "tier": 2, "label": "MSNBC — Left-leaning" },
+    "bloomberg.com":        { "score": 0.88, "tier": 2, "label": "Bloomberg News" },
+    "theatlantic.com":      { "score": 0.85, "tier": 2, "label": "The Atlantic" },
+    "time.com":             { "score": 0.83, "tier": 2, "label": "Time Magazine" },
+    "politico.com":         { "score": 0.82, "tier": 2, "label": "Politico" },
+    "thehill.com":          { "score": 0.75, "tier": 2, "label": "The Hill" },
+    "usatoday.com":         { "score": 0.78, "tier": 2, "label": "USA Today" },
+
+    "hindustantimes.com":   { "score": 0.78, "tier": 2, "label": "Hindustan Times" },
+    "thehindu.com":         { "score": 0.82, "tier": 2, "label": "The Hindu" },
+    "ndtv.com":             { "score": 0.75, "tier": 2, "label": "NDTV" },
+    "timesofindia.com":     { "score": 0.76, "tier": 2, "label": "Times of India" },
+    "indiatoday.in":        { "score": 0.74, "tier": 2, "label": "India Today" },
+
+    "politifact.com":       { "score": 0.95, "tier": 1, "label": "PolitiFact — Fact Checker" },
+    "snopes.com":           { "score": 0.93, "tier": 1, "label": "Snopes — Fact Checker" },
+    "factcheck.org":        { "score": 0.95, "tier": 1, "label": "FactCheck.org" },
+
+    "buzzfeed.com":         { "score": 0.62, "tier": 3, "label": "BuzzFeed News" },
+    "huffpost.com":         { "score": 0.65, "tier": 3, "label": "HuffPost" },
+    "vox.com":              { "score": 0.72, "tier": 3, "label": "Vox" },
+
+    "dailymail.co.uk":      { "score": 0.45, "tier": 4, "label": "Daily Mail — Tabloid" },
+    "nypost.com":           { "score": 0.52, "tier": 4, "label": "New York Post — Tabloid" },
+    "thesun.co.uk":         { "score": 0.40, "tier": 4, "label": "The Sun — Tabloid" },
+
+    "infowars.com":         { "score": 0.05, "tier": 5, "label": "InfoWars — Conspiracy" },
+    "naturalnews.com":      { "score": 0.05, "tier": 5, "label": "Natural News — Misinformation" },
+    "beforeitsnews.com":    { "score": 0.08, "tier": 5, "label": "Before It's News — Conspiracy" },
+    "theonion.com":         { "score": 0.20, "tier": 5, "label": "The Onion — SATIRE (not real news)" },
+    "thebabylonbee.com":    { "score": 0.20, "tier": 5, "label": "Babylon Bee — SATIRE" },
+    "worldnewsdailyreport.com": { "score": 0.03, "tier": 5, "label": "World News Daily Report — Fake News" },
+    "empirenews.net":       { "score": 0.04, "tier": 5, "label": "Empire News — Fake News" },
+    "neonnettle.com":       { "score": 0.06, "tier": 5, "label": "Neon Nettle — Conspiracy" },
+    "yournewswire.com":     { "score": 0.05, "tier": 5, "label": "YourNewsWire — Fake News" },
+    "zerohedge.com":        { "score": 0.25, "tier": 5, "label": "Zero Hedge — Conspiracy-adjacent" }
+  }
+}

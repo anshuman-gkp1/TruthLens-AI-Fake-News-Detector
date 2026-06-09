@@ -1,0 +1,49 @@
+# 
+# Fake News Detection Platform — Python Requirements
+# 
+
+# ─── Phase 1: Data Preparation ───────────────────────────────
+pandas
+numpy
+datasets
+requests
+
+# ─── Phase 2: Baseline ML ────────────────────────────────────
+nltk
+scikit-learn
+
+# ─── Phase 3: Deep Learning (BERT) ───────────────────────────
+torch
+transformers
+accelerate
+
+# ─── Phase 4: Fact Verification ──────────────────────────────
+spacy
+# After installing spacy, run:
+#   python -m spacy download en_core_web_sm
+
+# ─── Phase 6: Explainability ─────────────────────────────────
+shap
+lime
+
+# ─── Phase 7: Backend ────────────────────────────────────────
+fastapi
+uvicorn[standard]
+pydantic
+python-multipart
+python-dotenv
+
+# ─── Phase 8: Database ───────────────────────────────────────
+sqlalchemy
+psycopg2-binary
+alembic
+
+# ─── Utilities ────────────────────────────────────────────────
+tqdm
+httpx
+
+# ─── Development / Notebooks ─────────────────────────────────
+notebook
+ipykernel
+matplotlib
+seaborn
